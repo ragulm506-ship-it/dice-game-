@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Memory Game</title>
+
+<style>
+#board {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  gap: 10px;
+}
+.card {
+  width: 100px;
+  height: 100px;
+  cursor: pointer;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<h3>Memory Game</h3>
+<div id="board"></div>
+
+<script>
+let pics = ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg"];
+let cards = pics.concat(pics).sort(() => Math.random() - 0.5);
+
+let board = document.getElementById("board");
+let first = null, second = null;
+
+cards.forEach(p => {
+  let d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = `<img src="back.jpg">`;
+  d.dataset.pic = p;
+
+  d.onclick = () => {
+    if (d === first) return;
+    d.innerHTML = `<img src="${p}">`;
+
+    if (!first) first = d;
+    else {
+      second = d;
+      if (first.dataset.pic === second.dataset.pic) {
+        first = second = null;
+      } else {
+        setTimeout(() => {
+          first.innerHTML = `<img src="back.jpg">`;
+          second.innerHTML = `<img src="back.jpg">`;
+          first = second = null;
+        }, 700);
+      }
+    }
+  };
+  board.appendChild(d);
+});
+</script>
+
+</body>
+</html>
